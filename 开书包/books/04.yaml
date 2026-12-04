@@ -1,0 +1,11 @@
+# 《周書》文淵閣本第 4 册：Commons 文淵閣四庫全書 0263冊.djvu 第 566–627 页，一页拆四个半叶，共 247 页。
+id: "04"
+title: 周書 第4册
+raw_dir: data_full/04
+raw_pattern: "{page}.png"
+cv_version: "0.10.31"
+dev_set: [35, 71, 106, 141, 176, 212]
+notes: "开书体检（2026-12-04）初稿；先行册待定。"
+params:
+  row_segment:
+    layout_prior: corpus/daizhige/layout_slots.jsonl
