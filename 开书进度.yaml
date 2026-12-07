@@ -14,7 +14,7 @@ source:
 reference: {source: "殆知阁 daizhige", file: corpus/zhou_wyg_daizhige.txt, line_is_column: true, reference_trust: null, accuracy: "未测（要人审后）", decided_by: WYG, on: 2026-12-04}
 pins: {cv: "0.10.31", groups: "wenyuange@7", corpus: "b37+书库 v1（中心库有 corpus-pack v1；册 yaml 未写 corpus: 号）", code: null}
 glyph_borrow: [glyphlib-wyg-v1]
-approvals: {开书: "Sheldon 2026-12-04：所有推库、更新、合并操作批准（见 经验/决定记录.md）", cos_上传: "未授权，没做"}
+approvals: {开书: "Sheldon 2026-12-04：所有推库、更新、合并操作批准（见 经验/决定记录.md）", cos_上传: "Sheldon 2026-12-07 放行（各组推库、登记 R2、传 COS 全都同意）"}
 steps:
   1a:
     book_index: {status: done, note: "Book／Work 已在 book-index（体检单）"}
@@ -27,26 +27,27 @@ steps:
     commons_sha1: {status: done}
     vol_split: {status: done, note: "开书包/分册计划.json；窄条（h<2000／w<1500）12-07 扫先行册 0"}
     source_register: {status: done, note: "全部册 r001（12-04 登记，12-07 实查）"}
-    cos_tier: {status: pending, note: "对外上传，等用户点头"}
+    cos_tier: {status: done, note: "12-07 全书 8 册：补页面范围旁车、1600 宽 1-bit WebP 上传、cos-check 过（用户 12-07 放行）"}
   1d:
     reference: {status: done}
     corpus_pins: {status: done, note: "页钉位 1816/1828"}
   1e:
     layout: {status: pending, file: layout_profile.yaml, note: "仍是空模板"}
-    page_kinds: {status: partial, note: "未钉单页写了 cover；卷首目录页没单独声明；本书册 01 待审主要在正文页的版式不符（见体检单）"}
+    page_kinds: {status: partial, note: "未钉单页写了 cover；卷首目录页没单独声明；本书册 01 待审主要在正文页的版式不符（见体检单），册 04 版式不符少（31 列）"}
     row_layout: {status: done}
     checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
   1f:
     borrow_run:
-      status: partial
+      status: done
       note: "本机沙箱：cv v0.10.31 检出＋guji_default，借 glyphlib-wyg-v1，auto_backfill／online_lists 关，不存包、不推库；无人裁事件"
       runs:
         "01": {pages: 258, cells: 35477, admit_rate: 98.35%, body_rate: 98.35%, pending: 584, no_align_pages: 0, seg_check_cols: 187}
+        "04": {pages: 247, cells: 36546, admit_rate: 99.17%, body_rate: 99.17%, pending: 304, no_align_pages: 0, seg_check_cols: 50}
     glyph_review: {status: pending}
     book_text_entry: {status: pending}
 
 dashboard:
   as_of: 2026-12-07
-  now: "先行册借库首跑（沙箱）完成 01；未跑 04；第一步出口放行线已过（放行 ≥90%、正文 ≥95%）"
+  now: "先行册借库首跑（沙箱）完成 01,04；第一步出口放行线已过（放行 ≥90%、正文 ≥95%）"
   next: "卷首目录页声明页型或写 row_segment.blank_column_grid 后重切；首批人审（四种快审页）；人审入库后再重跑"
-  block: "推中心库人裁／产物包、标 main、COS 书影上传要用户点头；中心库 workspace.yaml 没写 glyph_lib.auto_backfill: false（沙箱用环境变量关）"
+  block: "首跑只在沙箱：人裁／产物包没推、没标 main；中心库 workspace.yaml 没写 glyph_lib.auto_backfill: false（沙箱用环境变量关）"
