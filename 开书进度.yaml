@@ -1,49 +1,52 @@
 # 开书进度：本书开书流程的唯一当前状态（小步号 1a–1f 见 guji-manager doc/1-新书启动）。会话换了读这份续上。
+# 2026-12-07 账号 B（WYG-B）按读令牌实查中心库与 R2 重写；与旧版不符处以实查为准。
 book_id: 988g7c46bz
 work_id: （见 book-index）
 title: 周書（欽定四庫全書文淵閣本）
 ws_repo: guji-workspace/988g7c46bz-zhou-shu-wen-yuan-ge
-project: （待填）
-goal: v0.1
-vols: {total: 8, registered: "", pages: 463, pilot: "01,04"}   # 页数为 djvu 页；R2 登记未做
+project: WYG 文渊阁
+goal: 先行册借库首跑（1f）；用户 2026-12-07 定后二十史尽量推进开书
+vols: {total: 8, registered: "全部 01–08（R2 页表 r001，12-07 guji source list 实查）", pages: 463, pilot: "01,04"}   # pages 为 djvu 页
 source:
-  root: commons            # commons | ia | 其他；云会话连 Commons 429 时见 guji-agent 的 1-新书启动/常见坑
-  files: []
-  pages: []
-  chosen_by:
-  chosen_on:
-  note: ""
-reference: {source: "", file: "", line_is_column: null, reference_trust: null, accuracy: "", decided_by: null, on: null}
-approvals: {}            # 开书授权（范围只限本书），见 guji-agent skill guji-new-book 第 3 节
+  root: commons
+  files: ["Commons 文淵閣四庫全書 0263冊.djvu"]
+  note: "与《北齊書》同在 0263 册，本书取 djvu 396–858；sha1 87c26ac0be8a…（12-04 核过，12-07 经书仓 commons-fetch workflow 重取再核一致）"
+reference: {source: "殆知阁 daizhige", file: corpus/zhou_wyg_daizhige.txt, line_is_column: true, reference_trust: null, accuracy: "未测（要人审后）", decided_by: WYG, on: 2026-12-04}
+pins: {cv: "0.10.31", groups: "wenyuange@7", corpus: "b37+书库 v1（中心库有 corpus-pack v1；册 yaml 未写 corpus: 号）", code: null}
+glyph_borrow: [glyphlib-wyg-v1]
+approvals: {开书: "Sheldon 2026-12-04：所有推库、更新、合并操作批准（见 经验/决定记录.md）", cos_上传: "未授权，没做"}
 steps:
-  1a:                      # 元数据
-    book_index: {status: pending}
-    version_choice: {status: pending, note: "同版本多套扫描：比册数、页数、藏印、附页、画质、序末刊记，用户看图定"}
-  1b:                      # 开仓
-    ws_repo: {status: done, on: 2026-12-04, note: "guji start new 生成初始文件"}
-    db_init: {status: pending, note: "要先有最小 books/<册>.yaml；db init 之后立刻写 glyph_store/meta.jsonl 的 book_edition"}
-    code_k1: {status: pending, note: "code/{code.yaml,defaults.yaml,samples.yaml} 加 k1 release"}
-    jobs_registry: {status: pending, note: "WS_REPOS 登记或每张单带 --ws-repo；仓里要提交 .central.json"}
-  1c:                      # 原图与书影
-    commons_sha1: {status: pending, note: "云会话 Commons 429：Actions 取件、核 sha1；退而求其次浏览器下载"}
-    vol_split: {status: pending, note: "册划分（末册排除封底、附书起点）、拆页、src-sizes"}
-    source_register: {status: pending}
-    cos_tier: {status: pending, note: "guji start source cos-tier；cos-check IoU≥0.9"}
-  1d:                      # 整理本与页钉位
-    reference: {status: pending, note: "参校本是 OCR 稿要先清书眉、版心；别当快审预选"}
-    corpus_pins: {status: pending}
-  1e:                      # 版式与参数
-    layout: {status: pending, file: layout_profile.yaml}
-    page_kinds: {status: pending}
-    row_layout: {status: pending, note: "按页行款：expected_cols_pages 与 chars_per_line_pages 都核，列数字数各抽页叠图看；边列宽（<中位数 80% 报）"}
-    checkup: {status: pending, note: "合格标准：cut_gate 无整页拒、按页碎格数无异常页；用户定目标人审率"}
-  1f:                      # 先行册试跑与冷启动
-    borrow_run: {status: pending}
+  1a:
+    book_index: {status: done, note: "Book／Work 已在 book-index（体检单）"}
+  1b:
+    ws_repo: {status: done, on: 2026-12-04}
+    db_init: {status: done, note: "中心库已有工作区（books/、config/book_defaults.yaml、corpus/ 整理本＋页钉位＋layout_slots＋殆知阁 jsonl、corpus-pack v1），12-07 读令牌 db pull 实查；仓里补 .central.json"}
+    code_k1: {status: skipped, note: "先用组层 wenyuange@7"}
+    jobs_registry: {status: pending, note: "WS_REPOS 登记或每张单带 --ws-repo"}
+  1c:
+    commons_sha1: {status: done}
+    vol_split: {status: done, note: "开书包/分册计划.json；窄条（h<2000／w<1500）12-07 扫先行册 0"}
+    source_register: {status: done, note: "全部册 r001（12-04 登记，12-07 实查）"}
+    cos_tier: {status: pending, note: "对外上传，等用户点头"}
+  1d:
+    reference: {status: done}
+    corpus_pins: {status: done, note: "页钉位 1816/1828"}
+  1e:
+    layout: {status: pending, file: layout_profile.yaml, note: "仍是空模板"}
+    page_kinds: {status: partial, note: "未钉单页写了 cover；卷首目录页没单独声明；本书册 01 待审主要在正文页的版式不符（见体检单）"}
+    row_layout: {status: done}
+    checkup: {status: done, file: 经验/实验记录/2026-12-04-开书体检单.md, target_pending_rate: "0.3%（Sheldon 12-04 定）"}
+  1f:
+    borrow_run:
+      status: partial
+      note: "本机沙箱：cv v0.10.31 检出＋guji_default，借 glyphlib-wyg-v1，auto_backfill／online_lists 关，不存包、不推库；无人裁事件"
+      runs:
+        "01": {pages: 258, cells: 35477, admit_rate: 98.35%, body_rate: 98.35%, pending: 584, no_align_pages: 0, seg_check_cols: 187}
     glyph_review: {status: pending}
-    book_text_entry: {status: pending, note: "首次出包前建 book-text 条目骨架，再 u_migrate、uid init；首发前 GUJI_AUTO_ONLINE_LISTS=0"}
+    book_text_entry: {status: pending}
 
 dashboard:
-  as_of: 2026-12-04
-  now: "开书至体检完成（1a–1e）；未推中心库、未登记 R2、未上传 COS、未跑识别"
-  next: "用户定：是否 db push／登记原图／COS；定先行册；之后借库首跑"
-  block: "无"
+  as_of: 2026-12-07
+  now: "先行册借库首跑（沙箱）完成 01；未跑 04；第一步出口放行线已过（放行 ≥90%、正文 ≥95%）"
+  next: "卷首目录页声明页型或写 row_segment.blank_column_grid 后重切；首批人审（四种快审页）；人审入库后再重跑"
+  block: "推中心库人裁／产物包、标 main、COS 书影上传要用户点头；中心库 workspace.yaml 没写 glyph_lib.auto_backfill: false（沙箱用环境变量关）"
