@@ -48,6 +48,7 @@ steps:
 
 dashboard:
   as_of: 2026-12-07
+  policy: "第二步全自动接力（Sheldon 12-07 契约）：G1 后 正式跑→推包→标 main→出首批快审页，不再等用户点头；标 main 是默认操作；上站（G2）才问"
   now: "先行册借库首跑（沙箱）完成 01,04；第一步出口放行线已过（放行 ≥90%、正文 ≥95%）"
   next: "卷首目录页声明页型或写 row_segment.blank_column_grid 后重切；首批人审（四种快审页）；人审入库后再重跑"
-  block: "首跑只在沙箱：人裁／产物包没推、没标 main；中心库 workspace.yaml 没写 glyph_lib.auto_backfill: false（沙箱用环境变量关）"
+  block: "首跑只在沙箱：人裁／产物包没推、没标 main，按契约自动推进"
